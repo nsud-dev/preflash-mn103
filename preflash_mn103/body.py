@@ -36,7 +36,9 @@ SECTION_END_TESTED = {
     0x60045e1b: {0x605d4000, 0x605da000},              # section 3
     0x60045deb: {0x6079d800, 0x607b6800},              # section 4
     0x60045df3: {0x60bef800, 0x60c04000},              # section 5
+    0x60045dfb: {0x61124000},                          # section 6 (stock)
     0x60045e03: {0x611d4800},                          # section 7
+    0x60045e0b: {0x61208800},                          # section 8 (stock)
     0x60045e13: {0x613bb000, 0x613d4000, 0x613fe800},  # section 9
     0x60045e24: {0x61478000, 0x61480000},              # section 10 (0x61483000 booted but reset the camera: see X1)
     0x600211af: {0x600d0800},                          # always-ready copy end

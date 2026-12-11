@@ -1,10 +1,12 @@
 """Self-test: every check must be able to fail.
 
-A check that never fails proves nothing. The self-test edits your own stock file in memory in ways we know are wrong
-("mutants"), runs the checks on each, and confirms that the named check fails and that the named others do not. No
-mutant is ever written to disk as a firmware file.
+A check that never fails proves nothing. The self-test edits your own stock file in memory in ways known to be wrong
+("mutants"), runs the checks on each, and confirms that the named check fails and that the named others do not. It
+never writes an update file. Copies of block0 go to a temporary folder for objdump and are deleted at the end.
 
-usage: python3 -m preflash_mn103.selftest STOCK.BIN OUTDIR [--objdump PATH] [--listing STOCK.dis] [--only NAME,...]
+usage: python3 -m preflash_mn103.selftest STOCK.BIN OUTDIR [--objdump PATH] [--listing STOCK.dis] [--cache DIR]
+                                          [--only NAME,...]
+Writes OUTDIR/SELFTEST.md. Exit code 0 = every case behaved as expected, 1 = a case missed, 2 = could not run.
 """
 import os
 import shutil
@@ -156,6 +158,14 @@ def branch_inside_site(stock_b0, scan, objdump, work):
 
 
 def main(argv):
+    work = tempfile.mkdtemp(prefix='preflash-selftest-')
+    try:
+        return _main(argv, work)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def _main(argv, work):
     pos, opt, i = [], {}, 0
     while i < len(argv):
         if argv[i].startswith('--'):
@@ -172,7 +182,6 @@ def main(argv):
     cache = opt.get('cache', os.path.expanduser('~/.cache/preflash-mn103'))
     os.makedirs(cache, exist_ok=True)
     os.makedirs(outdir, exist_ok=True)
-    work = tempfile.mkdtemp(prefix='preflash-selftest-')
     sdata = open(stock_p, 'rb').read()
     blocks, prob = C.parse(sdata)
     if prob:
