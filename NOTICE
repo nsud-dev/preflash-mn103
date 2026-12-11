@@ -1,0 +1,9 @@
+preflash-mn103
+Pre-flash checks for Olympus E-M5 Mark III firmware 1.7 builds
+
+This project uses ideas from OMKit (necrostaz), EPM2Mod (cfu288), fenykl (atx),
+caduceus-om5 (xulfr), om10mi-mods (Meghnus) and the OM Firmware Atlas.
+CREDITS.md says what came from where. No code from those projects is included.
+
+Olympus and OM SYSTEM are trademarks of their owners. This project is not
+affiliated with OM Digital Solutions.
