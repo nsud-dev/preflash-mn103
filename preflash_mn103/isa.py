@@ -37,7 +37,11 @@ def disasm(objdump, path, lo, hi):
     """instructions of the raw block0 file at path between run-time addresses lo and hi"""
     p = subprocess.run([objdump, '-D', '-b', 'binary', '-m', 'am33-2', f'--adjust-vma={B0:#x}', f'--start-address={lo}',
                         f'--stop-address={hi}', path], capture_output=True, text=True)
-    return parse_lines(p.stdout.splitlines())
+    out = parse_lines(p.stdout.splitlines())
+    if p.returncode != 0 or (hi - lo >= 8 and not out):
+        # a failed or empty disassembly must stop the run, never let the checks pass on nothing
+        raise RuntimeError(f'objdump gave no instructions for {lo:#x}-{hi:#x} (exit {p.returncode})')
+    return out
 
 
 def listing(objdump, path, cache_dir):

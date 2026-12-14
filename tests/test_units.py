@@ -3,7 +3,9 @@ import struct
 
 from preflash_mn103 import container as C
 from preflash_mn103.checks import guard_level, ranges
-from preflash_mn103.isa import parse_lines, static_accesses
+import pytest
+
+from preflash_mn103.isa import disasm, parse_lines, static_accesses
 
 
 def block(addr, stored, fix=True):
@@ -43,3 +45,10 @@ def test_guard_level_reads_ready_bit():
 
 def test_ranges():
     assert ranges([1, 2, 3, 10, 11], gap=0) == [(1, 4), (10, 12)]
+
+
+def test_failed_objdump_stops_the_run(tmp_path):
+    f = tmp_path / 'b0.bin'
+    f.write_bytes(bytes(64))
+    with pytest.raises(RuntimeError):
+        disasm('false', str(f), 0x60021020, 0x60021060)

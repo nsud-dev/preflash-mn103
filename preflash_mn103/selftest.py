@@ -161,6 +161,9 @@ def main(argv):
     work = tempfile.mkdtemp(prefix='preflash-selftest-')
     try:
         return _main(argv, work)
+    except Exception as e:  # a failed tool run means the self-test could not run, not that a case missed
+        print(f'could not run: {e}')
+        return 2
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

@@ -37,10 +37,10 @@ python3 -m preflash_mn103.selftest OLY_E_137_1700_0000_0000.BIN out/selftest
 The first run makes a listing of the stock program and keeps it in `~/.cache/preflash-mn103` (a minute or two, and
 about 500 MB). Later runs take a few seconds. `--cache DIR` puts the cache somewhere else.
 
-The exit code is 0 for PASS (warnings are listed), 1 for FAIL and 2 when it could not run. `out/REPORT.md` lists
+The exit code is 0 for PASS (warnings are listed), 1 for FAIL and 2 when it could not run, for example when objdump fails or gives no instructions. `out/REPORT.md` lists
 each check that ran with its lines. If the container checks (F1, F2) fail, the other checks don't run.
 `out/report.json` has the same for scripts. The self-test writes `out/selftest/SELFTEST.md` and exits 1 if a case
-missed. The unit tests run with `pip install pytest` and `python3 -m pytest tests`.
+missed, or 2 if it could not run. The unit tests run with `pip install pytest` and `python3 -m pytest tests`.
 
 ## The checks
 
